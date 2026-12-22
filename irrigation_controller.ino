@@ -556,7 +556,7 @@ void loop() {
                     if (output_mask == 0) {
                         Serial.println(">> no zone is on");
                         zones[0]->update_index(current_button);
-                        zones[0]->add(10); // Add time for the pressed button zone.
+                        zones[0]->add(60); // Add time for the pressed button zone.
                         zones[0]->activate();
                         update_seconds_timer = true;
                     } else if (zones[0]->get_index() == current_button && zones[0]->is_active()) {
@@ -566,7 +566,7 @@ void loop() {
                     } else if (output_mask && zones[current_button]->is_active() == 0) {
                         Serial.println(">> other zone is on");
                         zones[0]->update_index(current_button);
-                        zones[0]->add(10); // Add time for the pressed button zone.
+                        zones[0]->add(60); // Add time for the pressed button zone.
                         zones[0]->activate();
                         update_seconds_timer = true;
                     } else if (zones[current_button]->is_active()) {
